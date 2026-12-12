@@ -11,14 +11,14 @@ import app
 from config import Config
 
 st.set_page_config(
-    page_title="Data Analysis - Virtual Singer",
+    page_title="Phân tích dữ liệu - Ca sĩ ảo",
     page_icon="📊",
     layout="wide",
 )
 
 app.menu()
 
-st.title("📊 Phân tích tập dữ liệu (Data Analysis)")
+st.title("📊 Phân tích tập dữ liệu")
 st.caption("Khám phá phân phối thể loại, giọng ca sử dụng và mối quan hệ giữa thời lượng, lượt thích và lượt xem.")
 
 
@@ -65,7 +65,7 @@ c1.metric("Số bài hát", len(filtered_df))
 c2.metric("Tổng lượt xem", f"{int(filtered_df['Views'].sum()):,}" if not filtered_df.empty else "0")
 c3.metric("Tổng lượt thích", f"{int(filtered_df['Likes'].sum()):,}" if not filtered_df.empty else "0")
 c4.metric(
-    "Thời lượng trung bình (s)",
+    "Thời lượng trung bình (giây)",
     f"{filtered_df['Time (s)'].mean():.1f}" if not filtered_df.empty else "0.0",
 )
 
@@ -82,7 +82,7 @@ st.dataframe(
     use_container_width=True,
     column_config={
         "YouTube Link": st.column_config.LinkColumn(
-            "YouTube Link",
+            "Liên kết YouTube",
             display_text="Nghe thử 🔗",
         )
     },
@@ -129,7 +129,7 @@ with col_right:
             y="Views",
             hover_name="Song name",
             color="Genre",
-            title="Tương quan & Hồi quy tuyến tính giữa Likes và Views",
+            title="Tương quan & Hồi quy tuyến tính giữa Lượt thích và Lượt xem",
         )
         fig_scatter.add_trace(
             go.Scatter(
@@ -146,7 +146,7 @@ with col_right:
         m1.metric("Chỉ số R²", f"{r2:.4f}")
         m2.metric("Chỉ số MSE", f"{mse:.3e}")
     else:
-        st.info("Cần ít nhất 2 điểm dữ liệu hợp lệ (với Likes khác nhau) để vẽ đường hồi quy, tính R² và MSE.")
+        st.info("Cần ít nhất 2 điểm dữ liệu hợp lệ (với Lượt thích khác nhau) để vẽ đường hồi quy, tính R² và MSE.")
 
 top_songs = filtered_df.sort_values("Views", ascending=False).head(10)
 fig_views = px.bar(
