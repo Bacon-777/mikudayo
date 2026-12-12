@@ -15,10 +15,11 @@ def menu():
         """,
         unsafe_allow_html=True,
     )
-    st.sidebar.title("Navigation")
-    st.sidebar.page_link("pages/data_analysis.py", label="Data Analysis")
-    st.sidebar.page_link("pages/input_records.py", label="Input Records")
-    st.sidebar.page_link("pages/prediction.py", label="Prediction")
+    st.sidebar.title("Điều hướng")
+    st.sidebar.page_link("pages/data_analysis.py", label="Phân tích dữ liệu")
+    st.sidebar.page_link("pages/input_records.py", label="Nhập dữ liệu")
+    st.sidebar.page_link("pages/prediction.py", label="Dự đoán")
+
 
 def load_overview_metrics(csv_path: str):
     if not os.path.exists(csv_path):
@@ -32,7 +33,7 @@ def load_overview_metrics(csv_path: str):
 
 if __name__ == "__main__":
     st.set_page_config(
-        page_title="Virtual Singer Data Analysis",
+        page_title="Phân tích dữ liệu ca sĩ ảo",
         page_icon="🎤",
         layout="centered",
         initial_sidebar_state="expanded",
@@ -40,7 +41,7 @@ if __name__ == "__main__":
 
     menu()
 
-    st.title("🎤 Virtual Singer Data Analysis")
+    st.title("🎤 Phân tích dữ liệu ca sĩ ảo")
     st.caption("Khám phá dữ liệu bài hát, trực quan hóa xu hướng và dự đoán chỉ số bằng mô hình hồi quy tuyến tính.")
 
     metrics = load_overview_metrics(Config.TRAIN_PATH)
@@ -48,7 +49,7 @@ if __name__ == "__main__":
         songs_cnt, prod_cnt, genre_cnt = metrics
         c1, c2, c3 = st.columns(3)
         c1.metric("Số bài hát", songs_cnt)
-        c2.metric("Số Producer", prod_cnt)
+        c2.metric("Số nhà sản xuất (Producer)", prod_cnt)
         c3.metric("Số thể loại", genre_cnt)
     else:
         st.info("Chưa tìm thấy file dữ liệu huấn luyện. Hãy kiểm tra lại đường dẫn trong `Config.TRAIN_PATH`.")
@@ -59,20 +60,20 @@ if __name__ == "__main__":
     col_a, col_b, col_c = st.columns(3)
     with col_a:
         with st.container(border=True):
-            st.markdown("**📊 Data Analysis**")
+            st.markdown("**📊 Phân tích dữ liệu**")
             st.write("Thống kê mô tả, lọc dữ liệu và xem biểu đồ trực quan.")
             st.page_link("pages/data_analysis.py", label="Mở phân tích →")
 
     with col_b:
         with st.container(border=True):
-            st.markdown("**➕ Input Records**")
+            st.markdown("**➕ Nhập dữ liệu**")
             st.write("Thêm bản ghi bài hát mới để mở rộng tập dữ liệu.")
             st.page_link("pages/input_records.py", label="Thêm dữ liệu →")
 
     with col_c:
         with st.container(border=True):
-            st.markdown("**📈 Prediction**")
-            st.write("Dự đoán biến mục tiêu bằng mô hình Linear Regression.")
+            st.markdown("**📈 Dự đoán**")
+            st.write("Dự đoán biến mục tiêu bằng mô hình Hồi quy tuyến tính.")
             st.page_link("pages/prediction.py", label="Chạy dự đoán →")
 
     st.divider()
