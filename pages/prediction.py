@@ -12,15 +12,15 @@ import app
 from config import Config
 
 st.set_page_config(
-    page_title="Prediction - Virtual Singer",
+    page_title="Dự đoán - Ca sĩ ảo",
     page_icon="🤖",
     layout="wide",
 )
 
 app.menu()
 
-st.title("🤖 Dự đoán lượt xem (Prediction - Train / Test)")
-st.caption("Huấn luyện mô hình Linear Regression trên tập Train, đánh giá trên tập Test và dự đoán Views từ Likes.")
+st.title("🤖 Dự đoán lượt xem (Huấn luyện / Kiểm thử)")
+st.caption("Huấn luyện mô hình Hồi quy tuyến tính trên tập Train, đánh giá trên tập Test và dự đoán Lượt xem từ Lượt thích.")
 
 
 @st.cache_data
@@ -40,13 +40,13 @@ df = load_data(Config.TRAIN_PATH)
 clean_df = df.dropna(subset=["Likes", "Views"]).copy()
 
 if len(clean_df) < 10:
-    st.warning("Cần ít nhất 10 dòng dữ liệu hợp lệ (có đủ Likes và Views) để chia Train/Test.")
+    st.warning("Cần ít nhất 10 dòng dữ liệu hợp lệ (có đủ Lượt thích và Lượt xem) để chia Train/Test.")
     st.stop()
 
 # --- Cấu hình Train / Test ở Sidebar ---
 st.sidebar.subheader("Cấu hình Train / Test")
 test_size = st.sidebar.slider("Tỷ lệ tập Test", min_value=0.1, max_value=0.4, value=0.2, step=0.05)
-random_state = int(st.sidebar.number_input("Random State", min_value=0, max_value=9999, value=42, step=1))
+random_state = int(st.sidebar.number_input("Seed ngẫu nhiên (Random State)", min_value=0, max_value=9999, value=42, step=1))
 
 X = clean_df[["Likes"]].values
 y = clean_df["Views"].values
@@ -73,13 +73,13 @@ intercept = float(model.intercept_)
 st.subheader("1. Đánh giá mô hình trên tập Test")
 st.info(
     f"**Phương trình hồi quy (học từ tập Train):** "
-    f"`Views = {slope:,.2f} × Likes + {intercept:,.2f}`"
+    f"`Lượt xem = {slope:,.2f} × Lượt thích + {intercept:,.2f}`"
 )
 
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Số mẫu Train / Test", f"{len(X_train)} / {len(X_test)}")
-c2.metric("Test R²", f"{test_r2:.4f}", delta=f"Train R²: {train_r2:.4f}")
-c3.metric("Test MSE", f"{test_mse:.3e}")
+c2.metric("R² tập Test", f"{test_r2:.4f}", delta=f"R² tập Train: {train_r2:.4f}")
+c3.metric("MSE tập Test", f"{test_mse:.3e}")
 
 # --- 2. Biểu đồ Train, Test & Đường hồi quy ---
 st.subheader("2. Biểu đồ Train / Test và đường hồi quy tuyến tính")
@@ -117,17 +117,17 @@ fig.add_trace(
     )
 )
 fig.update_layout(
-    xaxis_title="Likes",
-    yaxis_title="Views",
+    xaxis_title="Lượt thích (Likes)",
+    yaxis_title="Lượt xem (Views)",
     hovermode="closest",
 )
 st.plotly_chart(fig, use_container_width=True)
 
 with st.expander("Xem bảng so sánh Thực tế vs Dự đoán trên tập Test"):
     comp_df = pd.DataFrame({
-        "Likes": X_test.flatten().astype(int),
-        "Views thực tế": y_test.astype(int),
-        "Views dự đoán": np.round(y_test_pred).astype(int),
+        "Lượt thích": X_test.flatten().astype(int),
+        "Lượt xem thực tế": y_test.astype(int),
+        "Lượt xem dự đoán": np.round(y_test_pred).astype(int),
         "Sai số (Thực tế - Dự đoán)": np.round(y_test - y_test_pred).astype(int),
     })
     st.dataframe(comp_df, use_container_width=True)
@@ -135,13 +135,13 @@ with st.expander("Xem bảng so sánh Thực tế vs Dự đoán trên tập Tes
 st.divider()
 
 # --- 3. Công cụ dự đoán tương tác ---
-st.subheader("3. Thử dự đoán Views cho một bài hát mới")
+st.subheader("3. Thử dự đoán Lượt xem cho một bài hát mới")
 input_likes = st.number_input(
-    "Nhập số lượng Likes kỳ vọng",
+    "Nhập số lượng Lượt thích kỳ vọng",
     min_value=0,
     value=1000000,
     step=50000,
 )
 
 predicted_views = max(0.0, float(model.predict([[input_likes]])[0]))
-st.success(f"🎯 Với **{int(input_likes):,}** Likes, mô hình dự đoán lượt xem khoảng: **{predicted_views:,.0f} Views**")
+st.success(f"🎯 Với **{int(input_likes):,}** Lượt thích, mô hình dự đoán lượt xem khoảng: **{predicted_views:,.0f} Lượt xem**")
