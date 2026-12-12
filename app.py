@@ -16,7 +16,6 @@ def menu():
         unsafe_allow_html=True,
     )
     st.sidebar.title("Navigation")
-    st.sidebar.page_link("app.py", label="Home")
     st.sidebar.page_link("pages/data_analysis.py", label="Data Analysis")
     st.sidebar.page_link("pages/input_records.py", label="Input Records")
     st.sidebar.page_link("pages/prediction.py", label="Prediction")
