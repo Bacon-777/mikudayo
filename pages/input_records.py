@@ -6,14 +6,14 @@ import app
 from config import Config
 
 st.set_page_config(
-    page_title="Input Records - Virtual Singer",
+    page_title="Nhập dữ liệu - Ca sĩ ảo",
     page_icon="📝",
     layout="wide",
 )
 
 app.menu()
 
-st.title("📝 Nhập dữ liệu bài hát mới (Input Records)")
+st.title("📝 Nhập dữ liệu bài hát mới")
 st.caption("Thêm bản ghi bài hát mới trực tiếp vào tập dữ liệu CSV để mở rộng phân tích và huấn luyện mô hình.")
 
 BASE_COLUMNS = [
@@ -68,17 +68,17 @@ with st.form("add_song_form", clear_on_submit=True):
     col1, col2 = st.columns(2)
 
     with col1:
-        song_name = st.text_input("Tên bài hát (Song name) *", placeholder="VD: Konton Boogie")
-        producer = st.text_input("Tác giả / Producer *", placeholder="VD: jon-YAKITORY")
-        genre = st.selectbox("Thể loại (Genre) *", genre_options)
+        song_name = st.text_input("Tên bài hát *", placeholder="VD: Konton Boogie")
+        producer = st.text_input("Nhà sản xuất *", placeholder="VD: jon-YAKITORY")
+        genre = st.selectbox("Thể loại *", genre_options)
         custom_genre = st.text_input("Hoặc nhập thể loại mới (nếu không có ở trên)", placeholder="Để trống nếu dùng mục trên")
 
     with col2:
-        time_s = st.number_input("Thời lượng - giây (Time (s)) *", min_value=1, max_value=3600, value=180, step=1)
-        views = st.number_input("Lượt xem (Views) *", min_value=0, value=1000000, step=10000)
-        likes = st.number_input("Lượt thích (Likes) *", min_value=0, value=50000, step=1000)
+        time_s = st.number_input("Thời lượng - giây *", min_value=1, max_value=3600, value=180, step=1)
+        views = st.number_input("Lượt xem *", min_value=0, value=1000000, step=10000)
+        likes = st.number_input("Lượt thích *", min_value=0, value=50000, step=1000)
         selected_singers = st.multiselect(
-            "Giọng ca sử dụng (Voicebank Used) *",
+            "Giọng ca sử dụng *",
             options=singer_options,
             default=["Hatsune Miku"],
         )
@@ -88,7 +88,7 @@ with st.form("add_song_form", clear_on_submit=True):
         placeholder="VD: Kaai Yuki, Otomachi Una",
     )
     youtube_link = st.text_input(
-        "Link YouTube (tùy chọn)",
+        "Liên kết YouTube (tùy chọn)",
         placeholder="https://www.youtube.com/watch?v=...",
     )
 
@@ -104,7 +104,7 @@ if submitted:
     singers_list = list(dict.fromkeys(singers_list))
 
     if not song_name.strip() or not producer.strip() or not singers_list:
-        st.error("⚠️ Vui lòng nhập đầy đủ Tên bài hát, Producer và chọn ít nhất một Giọng ca!")
+        st.error("⚠️ Vui lòng nhập đầy đủ Tên bài hát, Nhà sản xuất và chọn ít nhất một Giọng ca!")
     else:
         new_row = {
             "Song name": song_name.strip(),
