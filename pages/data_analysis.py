@@ -28,6 +28,13 @@ def load_data(path: str) -> pd.DataFrame:
     for col in ["Time (s)", "Views", "Likes"]:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce")
+    df = df.drop_duplicates().copy()
+    df["Like Ratio (%)"] = np.where(
+        df["Views"] > 0, (df["Likes"] / df["Views"]) * 100, np.nan
+    )
+    df["Views per Min"] = np.where(
+        df["Time (s)"] > 0, df["Views"] / (df["Time (s)"] / 60.0), np.nan
+    )
     return df
 
 
